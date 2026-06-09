@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentOS Chatbot Demo</title>
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #007bff; }
+        .hero {
+            text-align: center;
+            padding: 50px 0;
+            background: #e9ecef;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>Welcome to Smile Dental</h1>
+        <p>Your beautiful smile starts here.</p>
+    </div>
+
+    <section>
+        <h2>Our Services</h2>
+        <ul>
+            <li>Teeth Whitening</li>
+            <li>Dental Implants</li>
+            <li>Routine Checkup</li>
+            <li>Emergency Care</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>About Us</h2>
+        <p>We provide the best dental care in Toothville with modern technology and a friendly staff.</p>
+    </section>
+</div>
+
+<!-- Chatbot Scripts -->
+<script src="chatbot-config.js"></script>
+<script src="chatbot.js"></script>
+<script>
+    // Initialize the chatbot once the scripts are loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        const chatbot = new DentosChatbot(dentosChatbotConfig);
+    });
+</script>
+
+</body>
+</html>

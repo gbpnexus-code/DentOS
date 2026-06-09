@@ -1,0 +1,27 @@
+{
+  "name": "dentos-crm",
+  "version": "1.0.0",
+  "description": "DentOS CRM Workflow Automation for Independent Dental Practices",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node tests/test-workflows.js",
+    "demo": "node tests/demo.js",
+    "cron": "node scripts/run-workflows.js"
+  },
+  "repository": {
+    "type": "git",
+    "directory": "crm-workflows"
+  },
+  "keywords": [
+    "dental",
+    "crm",
+    "workflow",
+    "automation",
+    "dentos"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0"
+  }
+}

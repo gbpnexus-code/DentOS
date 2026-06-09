@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact BrightCare Dental — book an appointment, find our location, or call us today.">
+  <title>Contact Us — BrightCare Dental</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🦷</span>
+        BrightCare Dental
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book Now</a>
+      </nav>
+    </div>
+  </header>
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Get in Touch</h1>
+      <p>Ready to book? Have a question? We're here for you — reach out any time.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <span class="section-label">Visit Us</span>
+          <h3>We're Here When You Need Us</h3>
+          <p style="color: var(--color-text-light); margin-bottom: 8px;">
+            Whether you're booking your first visit or returning for a checkup, our team is ready
+            to welcome you with a smile. Walk-ins welcome, or book ahead to save time.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div>
+                <h4>Address</h4>
+                <p>123 Smile Street, Suite 100<br>Anytown, ST 12345</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:hello@brightcaredental.com">hello@brightcaredental.com</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕒</div>
+              <div>
+                <h4>Office Hours</h4>
+                <p>
+                  Monday – Friday: 8:00 am – 6:00 pm<br>
+                  Saturday: 9:00 am – 2:00 pm<br>
+                  Sunday: Closed
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px; padding: 20px; background: var(--color-primary-light); border-radius: var(--radius);">
+            <p style="font-weight: 600; margin-bottom: 4px;">🚨 Dental Emergency?</p>
+            <p style="color: var(--color-text-light); font-size: 15px;">Call us anytime at <a href="tel:+15551234567" style="font-weight: 600;">(555) 123-4567</a>. We offer same-day emergency appointments.</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 24px;">Book an Appointment</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="e.g. Jane Smith">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required placeholder="jane@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label for="service">Interested In</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="general">General Checkup &amp; Cleaning</option>
+                <option value="cosmetic">Cosmetic Consultation</option>
+                <option value="restorative">Restorative Care</option>
+                <option value="orthodontics">Orthodontics / Braces</option>
+                <option value="pediatric">Pediatric Dentistry</option>
+                <option value="emergency">Emergency Appointment</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message or Preferred Date</label>
+              <textarea id="message" name="message" placeholder="Tell us about your needs or preferred appointment date/time..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Book Appointment</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            ✅ Thanks! Your appointment request has been submitted. We'll contact you within 24 hours to confirm.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP / LOCATION NOTE ===== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Find Us</span>
+        <h2 class="section-title">Conveniently Located in the Heart of Anytown</h2>
+        <p class="section-subtitle">Easy to find, with plenty of free parking. We're right across from the community park.</p>
+      </div>
+      <div style="background: #e2e8f0; border-radius: var(--radius-lg); aspect-ratio: 3/1; display: flex; align-items: center; justify-content: center; color: var(--color-text-light); font-size: 18px;">
+        🗺️ Interactive map placeholder — embed Google Maps here
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">🦷</span>
+          BrightCare Dental
+        </a>
+        <p>Compassionate, modern dentistry for your entire family. Serving our community with gentle care since 2008.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">General Dentistry</a></li>
+          <li><a href="services.html">Cosmetic Dentistry</a></li>
+          <li><a href="services.html">Orthodontics</a></li>
+          <li><a href="services.html">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">📍 123 Smile Street, Suite 100</a></li>
+          <li><a href="tel:+15551234567">📞 (555) 123-4567</a></li>
+          <li><a href="mailto:hello@brightcaredental.com">✉️ hello@brightcaredental.com</a></li>
+          <li><a href="#">🕒 Mon–Fri: 8am – 6pm</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 BrightCare Dental. All rights reserved.</span>
+        <span>Built with ❤️ for healthier smiles.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/chatbot-config.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      new DentosChatbot(dentosChatbotConfig);
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
