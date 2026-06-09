@@ -1,69 +1,45 @@
-# DentOS — Digital Toolkit for Independent Dentists 🦷
+# 🦷 DentOS — The All-in-One Digital Toolkit for Independent Dentists
 
-A complete, modular digital toolkit for independent dental practices. Everything a modern dental practice needs — website, chatbot, marketing, and CRM — in one integrated platform.
-
-## Monorepo Structure
-
-```
-dentos/
-├── web-templates/       # Responsive dental practice website (4 pages)
-│   ├── index.html       # Home page with hero, services, testimonials, booking CTA
-│   ├── services.html    # Services & pricing page
-│   ├── about.html       # About & team page
-│   ├── contact.html     # Contact & booking form page
-│   ├── css/             # Stylesheets (style.css, chatbot.css)
-│   ├── js/              # JavaScript (main.js, chatbot.js, chatbot-config.js)
-│   └── images/          # Image assets
-├── chatbot/             # Patient engagement chatbot
-│   ├── chatbot.js       # Core chatbot state machine & logic
-│   ├── chatbot.css      # Chat widget styling
-│   ├── chatbot-config.js# Practice-specific configuration
-│   ├── index.html       # Standalone demo page
-│   └── README.md        # Chatbot documentation
-├── marketing-assets/    # Automated marketing content
-│   ├── ad-copy/         # Google Ads copy
-│   ├── blog/            # Blog post templates
-│   ├── email-templates/ # Email campaign templates
-│   └── social-media/    # Social media content
-├── crm-workflows/       # Patient CRM workflows
-│   ├── workflows/       # Automation workflows
-│   ├── schemas/         # Database schemas
-│   ├── integrations/    # Integration modules
-│   ├── lib/             # Shared libraries
-│   └── index.js         # Entry point
-├── site/                # Marketing landing page
-│   ├── index.html       # DentOS product landing page
-│   └── hero-dentist-dashboard.jpg
-├── WORKFLOW.md          # Team git workflow guidelines
-└── README.md            # This file
-```
+One-stop platform for dental practices: website templates, patient chatbot, marketing assets, and CRM workflows.
 
 ## Modules
 
-### 🌐 Web Templates
-Mobile-first, responsive dental practice website. Clean HTML/CSS/JS with no frameworks. Includes hero, services, about/team, testimonials, booking CTA, contact form, and chatbot integration.
+| Module | Description |
+|--------|-------------|
+| `web-templates/` | 4-page responsive BrightCare Dental site (HTML/CSS/JS) with embedded chatbot |
+| `chatbot/` | Embeddable patient engagement widget — booking, FAQ, intake, follow-ups |
+| `marketing-assets/` | 5 email templates, 10 social posts, 6 ad groups, blog + 12-month calendar |
+| `crm-workflows/` | Node.js CRM engine (SQLite) — patient mgmt, appointments, recalls, referrals |
+| `site/` | DentOS product landing page with $199/$499 pricing tiers |
 
-### 💬 Chatbot
-Embeddable patient engagement chatbot with appointment booking, FAQ answering, patient intake, and automated follow-ups. Branded to match the practice design system.
+## Pricing
 
-### 📣 Marketing Assets
-Copy and templates for email campaigns, social media, blog posts, and Google Ads — all tailored for dental practices.
+- **Single Location** — $199/mo
+- **Multi-Location** (2–5) — $499/mo
 
-### 🔄 CRM Workflows
-Automated patient workflows: intake, appointment reminders, recall/recare, insurance verification, and referral tracking.
-
-## Getting Started
-
-1. Clone this repo
-2. Customize the practice name and details in `web-templates/` and `chatbot/chatbot-config.js`
-3. Deploy the web templates to your hosting provider
-4. Embed the chatbot widget on your site
+No long-term contracts. 14-day free trial.
 
 ## Tech Stack
-- **Frontend**: HTML, CSS, JavaScript (no frameworks)
-- **Chatbot**: Vanilla JS class-based state machine
-- **CRM**: Node.js with modular workflow system
-- **Marketing**: Copy and template files
 
-## License
-Proprietary — DentOS
+- Frontend: Vanilla HTML/CSS/JS (no framework dependencies)
+- CRM: Node.js + better-sqlite3
+- Chatbot: Vanilla JS, embeddable via script tag
+- Marketing: Table-based HTML emails, template copy docs
+
+## Quick Start
+
+```bash
+git clone https://github.com/gbpnexus-code/DentOS.git
+cd DentOS
+
+# Start the CRM demo
+cd crm-workflows
+npm install
+npm run demo
+
+# Open web-templates/index.html in a browser to see the practice site
+```
+
+## Product Landing Page
+
+Open `site/index.html` in a browser to see the DentOS sales page.

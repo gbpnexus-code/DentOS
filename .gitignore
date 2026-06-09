@@ -1,20 +1,6 @@
-# Dependencies
 node_modules/
-
-# Database
-*.db
-*.sqlite
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Environment
 .env
 .env.local
+*.log
+.DS_Store
+Thumbs.db
