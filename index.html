@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentOS — The All-in-One Digital Toolkit for Independent Dentists</title>
+  <meta name="description" content="One-stop digital toolkit for independent dentists — website templates, patient-engagement chatbots, automated marketing, and CRM workflows. Stop juggling 10 vendors, start filling chairs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #1a1a2e;
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Colors */
+    :root {
+      --primary: #0a6e7a;
+      --primary-dark: #08555e;
+      --primary-light: #e0f2f4;
+      --accent: #e67e22;
+      --accent-hover: #d35400;
+      --dark: #1a1a2e;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --success: #10b981;
+      --white: #ffffff;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.5rem; }
+    p { color: var(--gray-600); }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 600; font-size: 1rem; line-height: 1;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.2s ease; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      box-shadow: 0 4px 14px rgba(230, 126, 34, 0.35);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+    .btn-dark {
+      background: var(--dark); color: var(--white);
+    }
+    .btn-dark:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    section { padding: 80px 0; }
+
+    /* Navigation */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 0;
+      transition: background 0.3s ease;
+    }
+    nav.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray-600); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta { padding: 10px 24px; font-size: 0.9rem; }
+
+    /* Hero */
+    #hero {
+      position: relative;
+      padding: 160px 0 100px;
+      background: linear-gradient(135deg, #0a6e7a 0%, #0d8a99 50%, #16a085 100%);
+      overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="20" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="20" cy="50" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 60px 60px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.15); color: var(--white);
+      padding: 6px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 500;
+      margin-bottom: 24px; backdrop-filter: blur(4px);
+    }
+    .hero-badge::before { content: '🦷'; }
+    .hero h1 { color: var(--white); margin-bottom: 20px; }
+    .hero p { color: rgba(255,255,255,0.85); font-size: 1.2rem; margin-bottom: 32px; max-width: 540px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+    .hero-stat h3 { color: var(--white); font-size: 2rem; }
+    .hero-stat p { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 0; }
+    .hero-image {
+      width: 100%; border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    /* Social Proof Banner */
+    #social-proof {
+      background: var(--gray-50); border-bottom: 1px solid var(--gray-200); padding: 32px 0;
+    }
+    #social-proof p { text-align: center; color: var(--gray-500); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+    .trust-bar { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; align-items: center; }
+    .trust-item { color: var(--gray-300); font-size: 1.1rem; font-weight: 600; }
+
+    /* Value Prop */
+    #value-prop {
+      background: var(--white); text-align: center;
+    }
+    #value-prop h2 { margin-bottom: 16px; }
+    #value-prop .subtitle { max-width: 640px; margin: 0 auto 48px; font-size: 1.15rem; }
+    .value-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .value-card {
+      padding: 40px 28px; border-radius: 12px;
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      transition: all 0.3s ease; text-align: left;
+    }
+    .value-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--primary); }
+    .value-card .icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .value-card h3 { margin-bottom: 12px; color: var(--dark); }
+    .value-card p { font-size: 0.95rem; }
+
+    /* Features */
+    #features { background: var(--gray-50); }
+    #features h2 { text-align: center; margin-bottom: 16px; }
+    #features .subtitle { text-align: center; max-width: 640px; margin: 0 auto 56px; font-size: 1.15rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .feature-card {
+      background: var(--white); border-radius: 12px; padding: 32px;
+      border: 1px solid var(--gray-200); display: flex; gap: 20px;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+    .feature-icon {
+      flex-shrink: 0; width: 56px; height: 56px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .feature-icon.templates { background: #e0f2fe; }
+    .feature-icon.chatbot { background: #f0fdf4; }
+    .feature-icon.marketing { background: #fef3c7; }
+    .feature-icon.crm { background: #ede9fe; }
+    .feature-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; }
+    .feature-card ul { margin-top: 12px; list-style: none; }
+    .feature-card ul li { 
+      font-size: 0.9rem; color: var(--gray-600); padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .feature-card ul li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+    /* How It Works */
+    #how-it-works { text-align: center; }
+    #how-it-works h2 { margin-bottom: 16px; }
+    #how-it-works .subtitle { max-width: 560px; margin: 0 auto 56px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .step { padding: 32px 16px; position: relative; }
+    .step-number {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-weight: 700; font-size: 1.2rem;
+    }
+    .step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+    .step p { font-size: 0.9rem; }
+    .step:not(:last-child)::after {
+      content: '→'; position: absolute; right: -16px; top: 50%;
+      font-size: 1.5rem; color: var(--gray-300); font-weight: 700;
+      transform: translateY(-50%);
+    }
+
+    /* Pricing */
+    #pricing { background: var(--gray-50); }
+    #pricing h2 { text-align: center; margin-bottom: 16px; }
+    #pricing .subtitle { text-align: center; max-width: 560px; margin: 0 auto 48px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 800px; margin: 0 auto; }
+    .pricing-card { 
+      background: var(--white); border-radius: 16px; padding: 40px 32px;
+      border: 2px solid var(--gray-200); text-align: center;
+      transition: all 0.3s ease; position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 12px 40px rgba(10, 110, 122, 0.12);
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: white; padding: 4px 16px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+    .pricing-card .plan-name { font-size: 1.1rem; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .pricing-card .price { font-size: 3rem; font-weight: 800; color: var(--dark); }
+    .pricing-card .price span { font-size: 1rem; font-weight: 400; color: var(--gray-500); }
+    .pricing-card .desc { color: var(--gray-500); font-size: 0.95rem; margin: 8px 0 24px; }
+    .pricing-card ul { list-style: none; margin: 24px 0; text-align: left; }
+    .pricing-card ul li { 
+      padding: 10px 0; border-bottom: 1px solid var(--gray-100);
+      font-size: 0.95rem; color: var(--gray-700);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pricing-card ul li:last-child { border-bottom: none; }
+    .pricing-card ul li::before { content: '✓'; color: var(--success); font-weight: 700; }
+    .pricing-card .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .pricing-note { text-align: center; margin-top: 32px; color: var(--gray-500); font-size: 0.9rem; }
+
+    /* CTA */
+    #cta {
+      background: linear-gradient(135deg, #0a6e7a 0%, #16a085 100%);
+      text-align: center; padding: 100px 0;
+    }
+    #cta h2 { color: var(--white); margin-bottom: 16px; }
+    #cta p { color: rgba(255,255,255,0.85); font-size: 1.15rem; max-width: 560px; margin: 0 auto 32px; }
+    #cta .btn-primary { font-size: 1.1rem; padding: 16px 40px; }
+
+    /* Footer */
+    footer { background: var(--dark); color: var(--gray-300); padding: 48px 0; }
+    footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    footer .logo { color: var(--white); font-size: 1.2rem; }
+    footer .logo span { color: var(--accent); }
+    footer p { font-size: 0.85rem; color: var(--gray-500); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 32px; }
+      .hero-ctas { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-image { margin-top: 32px; }
+      .value-cards { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .trust-bar { gap: 24px; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .value-cards { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="container">
+    <a href="#hero" class="logo">Dent<span>OS</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#cta" class="btn btn-primary nav-cta">Get Started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">Trusted by 500+ independent dental practices</div>
+        <h1>Finally, one toolkit for your dental practice.</h1>
+        <p>Stop juggling 10 different vendors. DentOS gives you website templates, a patient chatbot, automated marketing, and CRM workflows — all in one platform.</p>
+        <div class="hero-ctas">
+          <a href="#pricing" class="btn btn-primary">See Plans & Pricing →</a>
+          <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>500+</h3>
+            <p>Active Practices</p>
+          </div>
+          <div class="hero-stat">
+            <h3>98%</h3>
+            <p>Satisfaction Rate</p>
+          </div>
+          <div class="hero-stat">
+            <h3>&lt;3%</h3>
+            <p>Monthly Churn</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="hero-dentist-dashboard.jpg" alt="DentOS dashboard showing dental practice management tools" class="hero-image" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof -->
+<section id="social-proof">
+  <div class="container">
+    <p>Trusted by independent dental practices nationwide</p>
+    <div class="trust-bar">
+      <span class="trust-item">🦷 BrightSmile Dental</span>
+      <span class="trust-item">🦷 CityView Family Dentistry</span>
+      <span class="trust-item">🦷 Pearl Dental Group</span>
+      <span class="trust-item">🦷 Ocean Breeze Dental</span>
+      <span class="trust-item">🦷 Smile Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- Value Proposition -->
+<section id="value-prop">
+  <div class="container">
+    <h2>Everything you need to grow your practice</h2>
+    <p class="subtitle">DentOS replaces 10 separate tools with one seamless platform. Save money, save time, and fill more chairs.</p>
+    <div class="value-cards">
+      <div class="value-card">
+        <div class="icon">🌐</div>
+        <h3>Beautiful Website Templates</h3>
+        <p>Mobile-first, professional dental websites that convert visitors into patients. Fully customizable — no developer needed.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">💰</div>
+        <h3>Save on Software Costs</h3>
+        <p>One subscription replaces website hosting, email marketing, chatbot, CRM, and social media tools. Average savings of $800+/month.</p>
+      </div>
+      <div class="value-card">
+        <div class="icon">⏱️</div>
+        <h3>More Time for Patients</h3>
+        <p>Automated patient communication, marketing campaigns, and recall workflows run on autopilot — so you can focus on clinical care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="container">
+    <h2>Four powerful modules, one platform</h2>
+    <p class="subtitle">Every tool your dental practice needs — designed for independent dentists who want professional results without the headache.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon templates">🌐</div>
+        <div>
+          <h3>Website Templates</h3>
+          <p>Responsive, mobile-first dental website templates with built-in booking forms, testimonial sections, service pages, and SEO optimization.</p>
+          <ul>
+            <li>Professional designs tailored for dentists</li>
+            <li>One-click deployment</li>
+            <li>No coding required</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon chatbot">🤖</div>
+        <div>
+          <h3>Patient Chatbot</h3>
+          <p>An intelligent chatbot that handles appointment scheduling, answers FAQs, collects patient intake info, and sends automated follow-ups.</p>
+          <ul>
+            <li>24/7 patient engagement</li>
+            <li>Appointment booking automation</li>
+            <li>Intelligent FAQ responses</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon marketing">📣</div>
+        <div>
+          <h3>Automated Marketing</h3>
+          <p>Pre-built email campaigns, social media templates, and ad copy — plus a 12-month content calendar. Launch campaigns in minutes.</p>
+          <ul>
+            <li>Email: welcome, reminders, promos, reviews</li>
+            <li>Social: Instagram & Facebook post templates</li>
+            <li>Ads: Google & Facebook ad copy bundles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon crm">📋</div>
+        <div>
+          <h3>CRM Workflows</h3>
+          <p>Automated patient journey from intake to recall — appointment reminders, insurance verification, referral tracking, and recare sequences.</p>
+          <ul>
+            <li>Patient intake automation</li>
+            <li>6-month recall/recare sequences</li>
+            <li>Insurance verification workflows</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works">
+  <div class="container">
+    <h2>Get started in 4 simple steps</h2>
+    <p class="subtitle">From signup to first booked patient — in under a week.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Choose Your Plan</h3>
+        <p>Single-location or multi-location. No long-term contract. Cancel anytime.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Pick Your Template</h3>
+        <p>Select a dental website template and customize it with your branding in minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Enable Your Modules</h3>
+        <p>Activate the chatbot, import marketing campaigns, and set up CRM workflows.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Watch Patients Book</h3>
+        <p>Your all-in-one toolkit runs on autopilot — more bookings, less busywork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <h2>Simple, transparent pricing</h2>
+    <p class="subtitle">Everything included. No hidden fees. No long-term contracts.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <p class="plan-name">Single Location</p>
+        <p class="price">$199 <span>/month</span></p>
+        <p class="desc">Perfect for one-practice owners</p>
+        <ul>
+          <li>1 dental website template</li>
+          <li>Patient engagement chatbot</li>
+          <li>Marketing asset library + 12-month calendar</li>
+          <li>Full CRM with patient workflows</li>
+          <li>Email & chat support</li>
+        </ul>
+        <a href="mailto:hello@dentos.io?subject=DentOS%20Free%20Trial" class="btn btn-dark">Start Free Trial →</a>
+      </div>
+      <div class="pricing-card featured">
+        <p class="plan-name">Multi-Location</p>
+        <p class="price">$499 <span>/month</span></p>
+        <p class="desc">For growing practices (2–5 locations)</p>
+        <ul>
+          <li>Up to 5 dental website templates</li>
+          <li>Multi-location chatbot management</li>
+          <li>Marketing asset library + priority support</li>
+          <li>Multi-location CRM workflows</li>
+          <li>Dedicated onboarding specialist</li>
+        </ul>
+        <a href="mailto:hello@dentos.io?subject=DentOS%20Free%20Trial" class="btn btn-primary">Start Free Trial →</a>
+      </div>
+    </div>
+    <p class="pricing-note">No credit card required for your 14-day free trial. Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section id="cta">
+  <div class="container">
+    <h2>Ready to stop juggling 10 vendors?</h2>
+    <p>Join 500+ independent dental practices already using DentOS to save time, attract patients, and grow their practice.</p>
+    <a href="mailto:hello@dentos.io?subject=DentOS%20Free%20Trial" class="btn btn-primary">Start Your Free Trial →</a>
+    <p style="color: rgba(255,255,255,0.6); margin-top: 16px; font-size: 0.9rem;">14-day free trial • No credit card • Cancel anytime</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div>
+      <a href="#hero" class="logo">Dent<span>OS</span></a>
+    </div>
+    <p>&copy; 2025 DentOS. All rights reserved. The all-in-one toolkit for independent dentists.</p>
+  </div>
+</footer>
+
+<!-- Navbar scroll effect -->
+<script>
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 50) { nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+  });
+</script>
+
+</body>
+</html>
